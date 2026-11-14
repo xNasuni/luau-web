@@ -14,6 +14,7 @@ jobs:
                 include:
                     - node: 24
                       runtime: Asyncify
+                      flags: --no-experimental-wasm-jspi
                     - node: 25
                       runtime: JSPI
         steps:
@@ -21,4 +22,4 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: ${{ matrix.node }}
-            - run: node test/index.ts
+            - run: node ${{ matrix.flags }} test/index.ts

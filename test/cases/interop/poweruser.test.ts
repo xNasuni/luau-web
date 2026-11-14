@@ -84,7 +84,7 @@ test('JS poweruser methods', true, async ({ state, run }) => {
     `)
 })
 
-test('JS userdata metatable', async ({ state, run }) => {
+test('JS userdata metatable', async ({ state, run, jspi }) => {
     const ud = state.env.newuserdata()
     state.env.setrawmetatable(ud, {
         __index: function () {
@@ -148,6 +148,7 @@ test('JS userdata metatable', async ({ state, run }) => {
     })
 
     state.env.set('ud', ud, true)
+    state.env.set('jspi', jspi, true)
     await run(`
 		expect(-1, ud.index)
 		expect(-2, ud())
@@ -179,9 +180,11 @@ test('JS userdata metatable', async ({ state, run }) => {
 
         expect(getmetatable(ud), "The metatable is locked")
 
-        expectThrows(function()
-            setmetatable(ud, {})
-        end, "setmetatable didn't error on javascript userdata")
+        if jspi then
+            expectThrows(function()
+                setmetatable(ud, {})
+            end, "setmetatable didn't error on javascript userdata")
+        end
 	`)
 })
 

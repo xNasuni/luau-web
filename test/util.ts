@@ -6,6 +6,7 @@ import {
 
 export interface Context {
     state: LuauState
+    jspi: boolean
 
     run(code: string, args?: any[]): Promise<any[]>
 }
@@ -124,6 +125,7 @@ export async function makeContext(): Promise<Context> {
 
     return {
         state,
+        jspi: hasJspi,
         run: async (code, args = []) => {
             const site = new Error().stack
             try {
