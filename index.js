@@ -1,4 +1,4 @@
-import { LuauState } from "https://cdn.jsdelivr.net/gh/xNasuni/luau-web@1.5/dist/luauweb.min.js";
+import { LuauState } from "https://cdn.jsdelivr.net/gh/xNasuni/luau-web@1.5.1-fix/dist/luauweb.min.js";
 
 while (typeof require === "undefined") {
   await new Promise((r) => setTimeout(r, 10));
